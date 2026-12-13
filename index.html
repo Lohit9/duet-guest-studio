@@ -101,6 +101,7 @@ $('invite').onclick=async()=>{
  if(!url){$('invite').textContent='Connecting…';connect();return}
  try{await navigator.clipboard.writeText(url);say('Guest link copied. Share it with one guest.')}catch{prompt('Guest link',url)}
 }
+function lock(b){busy=b;$('library').disabled=$('leave').disabled=b;$('title').disabled=b||!host}
 function begin(key){
  take=key;done={};seq=0;queue=Promise.resolve()
  rec=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp8,opus',videoBitsPerSecond:4500000})
